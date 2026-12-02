@@ -5,6 +5,15 @@ export const dynamic = "force-dynamic";
 // On the server, the backend is at PREVIEW_API_URL in a Mayfly preview, or API_URL locally.
 const API = process.env.PREVIEW_API_URL || process.env.API_URL || "http://localhost:5000";
 
+async function getStatus() {
+  try {
+    const res = await fetch(`${API}/api/status`, { cache: "no-store" });
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
 async function getMenu() {
   try {
     const res = await fetch(`${API}/api/items`, { cache: "no-store" });
@@ -15,11 +24,16 @@ async function getMenu() {
 }
 
 export default async function Home() {
-  const data = await getMenu();
+  const [data, status] = await Promise.all([getMenu(), getStatus()]);
   return (
     <main>
       <h1>Canteen</h1>
       <p className="sub">Today&apos;s menu</p>
+      {status && (
+        <p className={`status ${status.open ? "open" : "closed"}`}>
+          {status.open ? `Open now · closes at ${status.closesAt}` : `Closed · opens at ${status.opensAt}`}
+        </p>
+      )}
 
       {data?.special && (
         <section className="card special">
