@@ -6,6 +6,7 @@ const menu = [
   { id: 1, name: "Filter coffee", price: 40 },
   { id: 2, name: "Poha", price: 50 },
   { id: 3, name: "Vada pav", price: 30 },
+  { id: 4, name: "Masala chai", price: 20, isNew: true },
 ];
 
 app.get("/api/items", (_req, res) => {

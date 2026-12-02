@@ -8,3 +8,4 @@ ul { list-style: none; padding: 0; margin: 0; }
 li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #22494c; }
 li:last-child { border-bottom: 0; }
 .note { font-size: 13px; color: #9fbfba; margin-top: 10px; }
+.tag { margin-left: 8px; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #7fd8c0; color: #0f2a2c; font-weight: 600; }
