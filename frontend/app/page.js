@@ -19,7 +19,7 @@ export default async function Home() {
   return (
     <main>
       <h1>Canteen</h1>
-      <p className="sub">Today&apos;s menu</p>
+      <p className="sub">Today&apos;s menu, now with masala chai</p>
 
       <section className="card">
         <h2>Loaded on the server</h2>
@@ -28,7 +28,10 @@ export default async function Home() {
             <ul>
               {data.items.map((item) => (
                 <li key={item.id}>
-                  <span>{item.name}</span>
+                  <span>
+                    {item.name}
+                    {item.isNew && <span className="tag">New</span>}
+                  </span>
                   <span>₹{item.price}</span>
                 </li>
               ))}
