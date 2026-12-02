@@ -19,7 +19,17 @@ export default async function Home() {
   return (
     <main>
       <h1>Canteen</h1>
-      <p className="sub">Today&apos;s menu, now with masala chai</p>
+      <p className="sub">Today&apos;s menu</p>
+
+      {data?.special && (
+        <section className="card special">
+          <h2>Today&apos;s special</h2>
+          <p className="special-name">
+            {data.special.name} <span>₹{data.special.price}</span>
+          </p>
+          <p className="note">{data.special.note}</p>
+        </section>
+      )}
 
       <section className="card">
         <h2>Loaded on the server</h2>
