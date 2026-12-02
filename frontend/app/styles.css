@@ -11,3 +11,6 @@ li:last-child { border-bottom: 0; }
 .tag { margin-left: 8px; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #7fd8c0; color: #0f2a2c; font-weight: 600; }
 .special { border: 1px solid #7fd8c0; }
 .special-name { font-size: 20px; font-weight: 600; margin: 0; display: flex; justify-content: space-between; }
+.status { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin: -16px 0 24px; }
+.status.open { background: #7fd8c0; color: #0f2a2c; }
+.status.closed { background: #4a2a2a; color: #f3c9c9; }

@@ -11,6 +11,20 @@ const menu = [
 
 const special = { name: "Samosa with green chutney", price: 25, note: "Fresh out of the kitchen at 4 pm, while they last" };
 
+// The canteen's hours, in Indian time.
+const hours = { open: 8, close: 18 };
+
+function openNow() {
+  const hour = Number(new Intl.DateTimeFormat("en-IN", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(new Date()));
+  return hour >= hours.open && hour < hours.close;
+}
+
+const label = (hour) => `${hour % 12 || 12} ${hour < 12 ? "am" : "pm"}`;
+
+app.get("/api/status", (_req, res) => {
+  res.json({ open: openNow(), opensAt: label(hours.open), closesAt: label(hours.close) });
+});
+
 app.get("/api/items", (_req, res) => {
   res.json({ items: menu, special, servedBy: process.env.PREVIEW_PR ? `backend for PR #${process.env.PREVIEW_PR}` : "backend" });
 });
