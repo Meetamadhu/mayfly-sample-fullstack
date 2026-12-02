@@ -23,6 +23,13 @@ async function getMenu() {
   }
 }
 
+// The green or red mark Indian menus use. Nothing is shown when the backend doesn't say.
+function Diet({ veg }) {
+  if (veg === undefined) return null;
+  const label = veg ? "Vegetarian" : "Non-vegetarian";
+  return <span className={`diet ${veg ? "veg" : "nonveg"}`} title={label} aria-label={label} />;
+}
+
 export default async function Home() {
   const [data, status] = await Promise.all([getMenu(), getStatus()]);
   return (
@@ -39,7 +46,11 @@ export default async function Home() {
         <section className="card special">
           <h2>Today&apos;s special</h2>
           <p className="special-name">
-            {data.special.name} <span>₹{data.special.price}</span>
+            <span>
+              <Diet veg={data.special.veg} />
+              {data.special.name}
+            </span>
+            <span>₹{data.special.price}</span>
           </p>
           <p className="note">{data.special.note}</p>
         </section>
@@ -53,6 +64,7 @@ export default async function Home() {
               {data.items.map((item) => (
                 <li key={item.id}>
                   <span>
+                    <Diet veg={item.veg} />
                     {item.name}
                     {item.isNew && <span className="tag">New</span>}
                   </span>

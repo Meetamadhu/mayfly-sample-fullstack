@@ -14,3 +14,7 @@ li:last-child { border-bottom: 0; }
 .status { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin: -16px 0 24px; }
 .status.open { background: #7fd8c0; color: #0f2a2c; }
 .status.closed { background: #4a2a2a; color: #f3c9c9; }
+.diet { display: inline-block; width: 10px; height: 10px; margin-right: 10px; border: 2px solid; border-radius: 2px; position: relative; top: 1px; }
+.diet::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: currentColor; }
+.diet.veg { color: #3fbf6f; }
+.diet.nonveg { color: #e05a4f; }

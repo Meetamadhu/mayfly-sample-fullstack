@@ -3,13 +3,14 @@ const express = require("express");
 const app = express();
 
 const menu = [
-  { id: 1, name: "Filter coffee", price: 40 },
-  { id: 2, name: "Poha", price: 50 },
-  { id: 3, name: "Vada pav", price: 30 },
-  { id: 4, name: "Masala chai", price: 20 },
+  { id: 1, name: "Filter coffee", price: 40, veg: true },
+  { id: 2, name: "Poha", price: 50, veg: true },
+  { id: 3, name: "Vada pav", price: 30, veg: true },
+  { id: 4, name: "Masala chai", price: 20, veg: true },
+  { id: 5, name: "Egg bhurji pav", price: 60, veg: false },
 ];
 
-const special = { name: "Samosa with green chutney", price: 25, note: "Fresh out of the kitchen at 4 pm, while they last" };
+const special = { name: "Samosa with green chutney", price: 25, veg: true, note: "Fresh out of the kitchen at 4 pm, while they last" };
 
 // The canteen's hours, in Indian time.
 const hours = { open: 8, close: 18 };
